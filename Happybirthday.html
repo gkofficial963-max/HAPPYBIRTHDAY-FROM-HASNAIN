@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Surprise - Dr. Tabassum Ejaz</title>
+    <style>
+        :root {
+            --bg: #1a0614;
+            --pink: #ff2a6d;
+            --blue: #05d9ff;
+            --gold: #ffcf00;
+            --white: #ffffff;
+            --purple-heart-stage: #3a005c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #2d0b22 0%, var(--bg) 100%);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            color: var(--white);
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Waving Corner Flowers */
+        .flower-corner {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px var(--pink));
+            animation: flowerWave 4s infinite ease-in-out;
+        }
+        .tl { top: -10px; left: -10px; }
+        .tr { top: -10px; right: -10px; transform: scaleX(-1); }
+        .bl { bottom: -10px; left: -10px; transform: scaleY(-1); }
+        .br { bottom: -10px; right: -10px; transform: scale(-1); }
+
+        @keyframes flowerWave {
+            0%, 100% { transform: rotate(-5deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.1); }
+        }
+
+        /* Gift Design */
+        #main-stage {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s;
+        }
+
+        .gift-container {
+            width: 160px;
+            height: 160px;
+            position: relative;
+            cursor: pointer;
+            animation: breathe 2s infinite ease-in-out;
+        }
+
+        @keyframes breathe {
+            0%, 100% { transform: scale(1); filter: brightness(1); }
+            50% { transform: scale(1.05); filter: brightness(1.2); }
+        }
+
+        .gift-box {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(to bottom, #ff0000, #b30000);
+            position: absolute;
+            bottom: 0;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .gift-lid {
+            width: 170px;
+            height: 35px;
+            background: #ff1a1a;
+            position: absolute;
+            top: 15px;
+            left: -5px;
+            border-radius: 5px;
+            z-index: 2;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .ribbon-v {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 100%;
+            background: var(--blue);
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        .knot {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: var(--pink);
+            border-radius: 50% 50% 0 50%;
+            rotate: 45deg;
+            z-index: 3;
+            box-shadow: 0 0 15px var(--pink);
+        }
+
+        .from-tag {
+            z-index: 4;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+            background: rgba(0,0,0,0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        /* Typography & Reveal Stage */
+        #reveal-stage {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Black outline styling added */
+        .hb-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            -webkit-text-stroke: 2px #000000;
+            filter: drop-shadow(0 0 15px var(--gold));
+            animation: glowText 2s infinite alternate;
+            margin-bottom: 15px;
+        }
+
+        /* White text with Black background wrapper added */
+        .sub-text-wrapper {
+            background-color: #000000;
+            padding: 8px 16px;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            opacity: 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sub-text {
+            font-size: 1.1rem;
+            color: #ffffff;
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        /* Pink background with Black outline added */
+        .name-text {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--blue);
+            background-color: var(--pink);
+            padding: 10px 25px;
+            border-radius: 8px;
+            -webkit-text-stroke: 1.5px #000000;
+            box-shadow: 0 0 25px var(--pink), inset 0 0 10px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes glowText {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+
+        .msg-btn {
+            margin-top: 45px;
+            padding: 14px 35px;
+            background: var(--blue);
+            border: 2px solid #000;
+            border-radius: 50px;
+            color: #000;
+            font-weight: 900;
+            font-size: 1.3rem;
+            box-shadow: 0 0 25px var(--blue);
+            opacity: 0;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .msg-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* NEW Dynamic Heart & Message Page Styling */
+        #letter-page {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #510a47 0%, var(--purple-heart-stage) 100%);
+            z-index: 100;
+            display: none;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Large Background Decorative Flowers */
+        .bg-flower {
+            position: absolute;
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 1;
+            animation: rotateFlower 20s linear infinite;
+        }
+        .bg-f1 { top: 15%; left: 10%; width: 180px; height: 180px; }
+        .bg-f2 { bottom: 15%; right: 10%; width: 220px; height: 220px; animation-direction: reverse; }
+
+        @keyframes rotateFlower {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Waving/Floating Message Container inside a Heart Shape */
+        .heart-wrapper {
+            position: relative;
+            width: 340px;
+            height: 340px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            animation: heartFloat 3.5s infinite ease-in-out;
+            filter: drop-shadow(0 15px 30px rgba(0, 0, 0, 0.6));
+        }
+
+        /* Pure CSS Graphic Layer for the Crimson-Pink Glowing Heart shape */
+        .heart-shape-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #d61a5e;
+            transform: rotate(-45deg);
+            border-radius: 0;
+            top: 0; left: 0;
+            z-index: 1;
+            box-shadow: inset -20px 20px 40px rgba(0,0,0,0.3), 0 0 40px var(--pink);
+        }
+
+        .heart-shape-bg::before,
+        .heart-shape-bg::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #d61a5e;
+            border-radius: 50%;
+        }
+
+        .heart-shape-bg::before { top: -50%; left: 0; }
+        .heart-shape-bg::after { left: 50%; top: 0; }
+
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+            50% { transform: translateY(-15px) scale(1.03) rotate(2deg); }
+        }
+
+        /* Message Text inside the Heart Wrapper */
+        .letter-content {
+            position: relative;
+            z-index: 10;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            font-family: 'Georgia', serif;
+            color: #ffffff;
+            text-align: center;
+            padding: 30px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        .regards {
+            margin-top: 15px;
+            text-align: right;
+            font-weight: bold;
+            color: var(--gold);
+            font-size: 1.2rem;
+            text-shadow: 1px 1px 2px #000;
+        }
+
+        .close-btn {
+            margin-top: 40px;
+            z-index: 10;
+            background: var(--gold);
+            color: #000;
+            border: 2px solid #000;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            font-size: 1rem;
+        }
+
+        /* Faster animations */
+        .fade-up { animation: fadeUp 0.8s forwards; }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Corner Flowers (Persistent across stages) -->
+    <svg class="flower-corner tl" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+    <svg class="flower-corner tr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+    <svg class="flower-corner bl" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+    <svg class="flower-corner br" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- STEP 1: The Gift -->
+    <div id="main-stage">
+        <div class="gift-container" onclick="explodeGift()">
+            <div class="knot"></div>
+            <div class="gift-lid"><div class="ribbon-v"></div></div>
+            <div class="gift-box">
+                <div class="ribbon-v"></div>
+                <span class="from-tag">From Hasnain</span>
+            </div>
+        </div>
+        <p style="margin-top:30px; font-weight:bold; letter-spacing:2px; opacity:0.8; text-shadow: 0 2px 4px #000;">TAP TO OPEN</p>
+    </div>
+
+    <!-- STEP 2: The Reveal -->
+    <div id="reveal-stage">
+        <h1 class="hb-text">HAPPY BIRTHDAY</h1>
+        <div class="sub-text-wrapper" id="sub1">
+            <p class="sub-text">to the most special and precious person of my Life</p>
+        </div>
+        <h2 class="name-text" id="name1">Dr. Tabassum Ejaz</h2>
+        <button class="msg-btn" id="msgBtn" onclick="showLetter()">View Message</button>
+    </div>
+
+    <!-- STEP 3: Colorful Heart & Flower Message Page -->
+    <div id="letter-page">
+        <!-- Corner Flowers Reduplicated on top design structure layer -->
+        <svg class="flower-corner tl" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+        <svg class="flower-corner tr" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+        <svg class="flower-corner bl" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+        <svg class="flower-corner br" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--pink)"/><circle cx="80" cy="50" r="15" fill="var(--pink)"/><circle cx="50" cy="80" r="15" fill="var(--pink)"/><circle cx="20" cy="50" r="15" fill="var(--pink)"/></svg>
+
+        <!-- Big Background Flowers -->
+        <svg class="bg-flower bg-f1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--gold)"/><circle cx="50" cy="20" r="15" fill="var(--blue)"/><circle cx="80" cy="50" r="15" fill="var(--blue)"/><circle cx="50" cy="80" r="15" fill="var(--blue)"/><circle cx="20" cy="50" r="15" fill="var(--blue)"/></svg>
+        <svg class="bg-flower bg-f2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="20" fill="var(--pink)"/><circle cx="50" cy="20" r="15" fill="var(--gold)"/><circle cx="80" cy="50" r="15" fill="var(--gold)"/><circle cx="50" cy="80" r="15" fill="var(--gold)"/><circle cx="20" cy="50" r="15" fill="var(--gold)"/></svg>
+
+        <!-- Dynamic Floating Heart Layout -->
+        <div class="heart-wrapper">
+            <div class="heart-shape-bg"></div>
+            <div class="letter-content">
+                "You are the most special person in my life, I hope this new year bring you alot of achievements and Success, May Your heart is filled with evergreen joy and peace. I love You So much."
+                <div class="regards">
+                    Regards,<br>
+                    Hasnain
+                </div>
+            </div>
+        </div>
+
+        <button class="close-btn" onclick="location.reload()">Back to Start</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        class Particle {
+            constructor(x, y, color, type) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.type = type; // 0: firework, 1: heart, 2: flower
+                this.velocity = {
+                    x: (Math.random() - 0.5) * (type === 0 ? 15 : 10),
+                    y: (Math.random() - 0.5) * (type === 0 ? 15 : 10) - (type === 0 ? 5 : 0)
+                };
+                this.alpha = 1;
+                this.friction = 0.96;
+                this.gravity = 0.15;
+                this.size = Math.random() * 4 + 2;
+                if(type > 0) this.size = Math.random() * 15 + 10;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.translate(this.x, this.y);
+                if(this.type === 1) { // Heart
+                    ctx.fillStyle = '#ff2a6d';
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-this.size, -this.size, -this.size*1.5, this.size/2, 0, this.size);
+                    ctx.bezierCurveTo(this.size*1.5, this.size/2, this.size, -this.size, 0, 0);
+                    ctx.fill();
+                } else if(this.type === 2) { // Flower
+                    ctx.fillStyle = '#ffcf00';
+                    for(let i=0; i<5; i++) {
+                        ctx.rotate(Math.PI/2.5);
+                        ctx.beginPath();
+                        ctx.ellipse(0, 10, 5, 10, 0, 0, Math.PI*2);
+                        ctx.fill();
+                    }
+                } else { // Firework
+                    ctx.fillStyle = this.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = this.color;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI*2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+
+            update() {
+                this.velocity.x *= this.friction;
+                this.velocity.y *= this.friction;
+                this.velocity.y += this.gravity;
+                this.x += this.velocity.x;
+                this.y += this.velocity.y;
+                this.alpha -= 0.012;
+            }
+        }
+
+        function createExplosion(x, y) {
+            for(let i=0; i<100; i++) {
+                particles.push(new Particle(x, y, `hsl(${Math.random()*360}, 100%, 60%)`, 0));
+            }
+            for(let i=0; i<40; i++) {
+                particles.push(new Particle(x, y, null, 1));
+                particles.push(new Particle(x, y, null, 2));
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(26, 6, 20, 0.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, i) => {
+                if(p.alpha > 0) {
+                    p.update();
+                    p.draw();
+                } else {
+                    particles.splice(i, 1);
+                }
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        // Background Ambient Fireworks
+        setInterval(() => {
+            if(Math.random() > 0.7) {
+                createExplosion(Math.random()*canvas.width, Math.random()*canvas.height*0.5);
+            }
+        }, 800);
+
+        function explodeGift() {
+            createExplosion(window.innerWidth/2, window.innerHeight/2);
+            document.getElementById('main-stage').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('main-stage').style.display = 'none';
+                const rs = document.getElementById('reveal-stage');
+                rs.style.display = 'flex';
+                
+                // Sequence Reveal
+                setTimeout(() => document.getElementById('sub1').classList.add('fade-up'), 800);
+                setTimeout(() => document.getElementById('name1').classList.add('fade-up'), 1600);
+                setTimeout(() => document.getElementById('msgBtn').classList.add('fade-up'), 2600);
+            }, 500);
+        }
+
+        function showLetter() {
+            document.getElementById('letter-page').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>

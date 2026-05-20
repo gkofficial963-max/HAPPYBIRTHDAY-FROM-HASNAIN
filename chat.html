@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Cinematic Birthday Surprise</title>
+
+<style>
+/* =========================================================
+   ULTRA PREMIUM CINEMATIC BIRTHDAY EXPERIENCE
+   SINGLE FILE | MOBILE FIRST | PURE HTML/CSS/JS
+========================================================= */
+
+:root{
+    --pink:#ff4fa3;
+    --red:#ff1f5a;
+    --blue:#45a2ff;
+    --purple:#8a3dff;
+    --gold:#ffd86a;
+    --soft:#ffd7ef;
+    --glass:rgba(255,255,255,0.08);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    font-family:
+    "Poppins",
+    "Segoe UI",
+    sans-serif;
+    background:#000;
+}
+
+body{
+    touch-action: manipulation;
+    perspective:1200px;
+}
+
+/* ===========================
+   MAIN APP
+=========================== */
+
+#app{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at top left,#ff6bb8 0%,transparent 30%),
+        radial-gradient(circle at top right,#ff0059 0%,transparent 35%),
+        radial-gradient(circle at bottom left,#7b2dff 0%,transparent 35%),
+        linear-gradient(135deg,#4b001b 0%,#8b0036 40%,#240012 100%);
+}
+
+/* ===========================
+   DOUBLE CANVAS ARCHITECTURE
+=========================== */
+
+canvas{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+#bgCanvas{
+    z-index:1;
+    filter:blur(0px);
+}
+
+#fxCanvas{
+    z-index:8;
+}
+
+/* ===========================
+   SCENES
+=========================== */
+
+.scene{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:10;
+    transition:
+        opacity 1.8s ease,
+        transform 1.8s ease,
+        filter 1.8s ease;
+}
+
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(1.08);
+    filter:blur(25px);
+}
+
+/* ===========================
+   DREAMY ATMOSPHERE
+=========================== */
+
+.glow-layer{
+    position:absolute;
+    inset:-20%;
+    background:
+        radial-gradient(circle,#ff4fa366 0%,transparent 40%),
+        radial-gradient(circle at 80% 20%,#45a2ff55 0%,transparent 35%),
+        radial-gradient(circle at 50% 80%,#ffd86a33 0%,transparent 30%);
+    animation:atmosphere 15s linear infinite alternate;
+    filter:blur(60px);
+    z-index:2;
+}
+
+@keyframes atmosphere{
+    from{
+        transform:translate3d(-2%,0,0) scale(1);
+    }
+    to{
+        transform:translate3d(2%,-2%,0) scale(1.08);
+    }
+}
+
+/* ===========================
+   FLOWERS CORNERS
+=========================== */
+
+.corner-flower{
+    position:absolute;
+    width:180px;
+    height:180px;
+    z-index:4;
+    opacity:.95;
+    filter:
+        drop-shadow(0 0 20px #ff77d8)
+        drop-shadow(0 0 40px #ff2f8b);
+    animation:
+        flowerFloat 7s ease-in-out infinite;
+}
+
+.corner-flower svg{
+    width:100%;
+    height:100%;
+}
+
+.flower1{ top:-30px; left:-30px; }
+.flower2{ top:-30px; right:-30px; transform:scaleX(-1);}
+.flower3{ bottom:-30px; left:-30px; transform:scaleY(-1);}
+.flower4{ bottom:-30px; right:-30px; transform:scale(-1);}
+
+@keyframes flowerFloat{
+    0%,100%{
+        transform:rotate(0deg) translateY(0px);
+    }
+    50%{
+        transform:rotate(6deg) translateY(-10px);
+    }
+}
+
+/* ===========================
+   GIFT BOX
+=========================== */
+
+.gift-wrapper{
+    position:relative;
+    width:220px;
+    height:240px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-top:-30px;
+    z-index:20;
+    transform-style:preserve-3d;
+    animation:
+        giftFloat 5s ease-in-out infinite,
+        breathe 4s ease-in-out infinite;
+}
+
+@keyframes giftFloat{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-18px);
+    }
+}
+
+@keyframes breathe{
+    0%,100%{
+        scale:1;
+    }
+    50%{
+        scale:1.04;
+    }
+}
+
+.gift-shadow{
+    position:absolute;
+    width:170px;
+    height:35px;
+    background:rgba(0,0,0,.45);
+    border-radius:50%;
+    filter:blur(18px);
+    bottom:-10px;
+    animation:shadowBreath 5s ease-in-out infinite;
+}
+
+@keyframes shadowBreath{
+    0%,100%{
+        transform:scale(1);
+        opacity:.4;
+    }
+    50%{
+        transform:scale(.85);
+        opacity:.2;
+    }
+}
+
+.gift-box{
+    position:relative;
+    width:170px;
+    height:170px;
+    border-radius:22px;
+    background:
+        linear-gradient(145deg,#ff003f,#b40038);
+    box-shadow:
+        0 20px 40px rgba(0,0,0,.45),
+        0 0 40px #ff0059,
+        inset 0 0 30px rgba(255,255,255,.12);
+    overflow:visible;
+    transform-style:preserve-3d;
+    cursor:pointer;
+}
+
+.gift-box::before{
+    content:'';
+    position:absolute;
+    width:28px;
+    height:100%;
+    left:50%;
+    top:0;
+    transform:translateX(-50%);
+    background:
+        linear-gradient(to bottom,#64bcff,#0066ff);
+    box-shadow:
+        0 0 20px #4ea6ff;
+}
+
+.gift-box::after{
+    content:'';
+    position:absolute;
+    height:28px;
+    width:100%;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+    background:
+        linear-gradient(to right,#64bcff,#0066ff);
+    box-shadow:
+        0 0 20px #4ea6ff;
+}
+
+.gift-lid{
+    position:absolute;
+    width:190px;
+    height:55px;
+    top:-42px;
+    left:-10px;
+    border-radius:20px;
+    background:
+        linear-gradient(145deg,#ff2b68,#c10046);
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.4),
+        0 0 35px #ff2f7a;
+    transition:1.6s cubic-bezier(.2,.8,.2,1);
+}
+
+.gift-lid::before{
+    content:'';
+    position:absolute;
+    width:30px;
+    height:100%;
+    left:50%;
+    transform:translateX(-50%);
+    background:
+        linear-gradient(to bottom,#64bcff,#0066ff);
+}
+
+.bow{
+    position:absolute;
+    top:-28px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90px;
+    height:50px;
+}
+
+.loop{
+    position:absolute;
+    width:42px;
+    height:42px;
+    border:10px solid #ff76cb;
+    border-radius:50% 50% 0 50%;
+    transform:rotate(45deg);
+    box-shadow:
+        0 0 20px #ff76cb,
+        0 0 45px #ff76cb;
+}
+
+.loop.left{
+    left:0;
+}
+
+.loop.right{
+    right:0;
+    transform:scaleX(-1) rotate(45deg);
+}
+
+.knot{
+    position:absolute;
+    left:50%;
+    top:16px;
+    transform:translateX(-50%);
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    background:#ffb4e3;
+    box-shadow:
+        0 0 20px #fff,
+        0 0 45px #ff66bf;
+}
+
+.tap-text{
+    margin-top:35px;
+    font-size:1.1rem;
+    color:#fff;
+    letter-spacing:1px;
+    font-weight:600;
+    text-align:center;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff61b8,
+        0 0 40px #ff1f7a;
+    animation:pulseText 2.2s ease-in-out infinite;
+    z-index:20;
+}
+
+@keyframes pulseText{
+    0%,100%{
+        opacity:.7;
+        transform:translateY(0);
+    }
+    50%{
+        opacity:1;
+        transform:translateY(-5px);
+    }
+}
+
+/* ===========================
+   TYPOGRAPHY REVEAL
+=========================== */
+
+#birthdayText{
+    position:absolute;
+    width:90%;
+    text-align:center;
+    top:13%;
+    opacity:0;
+    transform:scale(.6);
+    transition:2s cubic-bezier(.15,.9,.2,1);
+    z-index:30;
+}
+
+#birthdayText.show{
+    opacity:1;
+    transform:scale(1);
+}
+
+.main-title{
+    font-size:clamp(2rem,8vw,4rem);
+    font-weight:900;
+    line-height:1.15;
+    text-transform:uppercase;
+    background:
+        linear-gradient(90deg,
+        #fff,
+        #ffd2e9,
+        #ff5cb7,
+        #ffe08f,
+        #fff);
+    background-size:300% auto;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:shine 6s linear infinite;
+    filter:
+        drop-shadow(0 0 15px #ff79c8)
+        drop-shadow(0 0 35px #ff2b88);
+}
+
+.name{
+    margin-top:24px;
+    font-size:clamp(1.8rem,7vw,3.2rem);
+    font-weight:800;
+    background:
+        linear-gradient(90deg,
+        #64bcff,
+        #ff6ec7,
+        #ffd86a,
+        #ffffff);
+    background-size:250% auto;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    animation:
+        shine 5s linear infinite,
+        floatName 4s ease-in-out infinite;
+    filter:
+        drop-shadow(0 0 20px #64bcff)
+        drop-shadow(0 0 35px #ff57bc);
+}
+
+@keyframes shine{
+    to{
+        background-position:300% center;
+    }
+}
+
+@keyframes floatName{
+    0%,100%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+/* ===========================
+   MESSAGE BUTTON
+=========================== */
+
+.message-btn{
+    margin-top:40px;
+    padding:18px 42px;
+    border-radius:100px;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.12);
+    backdrop-filter:blur(18px);
+    color:#fff;
+    font-size:1.15rem;
+    font-weight:700;
+    letter-spacing:1px;
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    box-shadow:
+        0 0 20px rgba(255,255,255,.15),
+        0 0 40px #ff4fa3;
+    animation:buttonFloat 4s ease-in-out infinite;
+}
+
+@keyframes buttonFloat{
+    0%,100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-6px);
+    }
+}
+
+.message-btn::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+        linear-gradient(120deg,
+        transparent,
+        rgba(255,255,255,.35),
+        transparent);
+    transform:translateX(-120%);
+}
+
+.message-btn:active::before{
+    animation:buttonShine .8s ease;
+}
+
+@keyframes buttonShine{
+    to{
+        transform:translateX(120%);
+    }
+}
+
+/* ===========================
+   MESSAGE SCENE
+=========================== */
+
+#scene2{
+    background:
+        radial-gradient(circle at top,#ff77bb55 0%,transparent 40%),
+        radial-gradient(circle at bottom,#6f2dff55 0%,transparent 40%),
+        linear-gradient(160deg,#3c0034,#8b0055,#2d0036);
+}
+
+.heart-wrap{
+    position:relative;
+    width:320px;
+    height:320px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:25;
+    animation:
+        breatheHeart 4s ease-in-out infinite;
+}
+
+@keyframes breatheHeart{
+    0%,100%{
+        transform:scale(1);
+    }
+    50%{
+        transform:scale(1.05);
+    }
+}
+
+.heart{
+    position:absolute;
+    width:230px;
+    height:230px;
+    background:
+        radial-gradient(circle at 30% 30%,#ff9ad1,#ff0059 70%);
+    transform:rotate(-45deg);
+    border-radius:30px;
+    box-shadow:
+        0 0 35px #ff2f87,
+        0 0 80px #ff2f87,
+        0 0 140px rgba(255,0,100,.5);
+}
+
+.heart::before,
+.heart::after{
+    content:'';
+    position:absolute;
+    width:230px;
+    height:230px;
+    background:inherit;
+    border-radius:50%;
+}
+
+.heart::before{
+    top:-115px;
+    left:0;
+}
+
+.heart::after{
+    left:115px;
+    top:0;
+}
+
+.message{
+    position:relative;
+    z-index:5;
+    width:78%;
+    text-align:center;
+    color:#fff;
+    font-size:.95rem;
+    line-height:1.8;
+    font-weight:500;
+    text-shadow:
+        0 0 10px rgba(255,255,255,.5),
+        0 0 20px #ff68bb;
+    opacity:0;
+    transform:translateY(15px);
+}
+
+.message.show{
+    animation:messageReveal 2s forwards;
+}
+
+@keyframes messageReveal{
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ===========================
+   SCREEN SHAKE
+=========================== */
+
+.shake{
+    animation:shake .6s ease;
+}
+
+@keyframes shake{
+    0%{transform:translate(0)}
+    20%{transform:translate(-8px,6px)}
+    40%{transform:translate(7px,-5px)}
+    60%{transform:translate(-6px,3px)}
+    80%{transform:translate(5px,-4px)}
+    100%{transform:translate(0)}
+}
+
+/* ===========================
+   OPENED GIFT
+=========================== */
+
+.opened .gift-lid{
+    transform:
+        translateY(-260px)
+        rotate(-25deg)
+        rotateX(55deg);
+    opacity:0;
+}
+
+.opened .gift-box{
+    transform:scale(.85);
+    opacity:0;
+    transition:1.4s ease;
+}
+
+/* ===========================
+   PARTICLE TRAIL
+=========================== */
+
+.touch-point{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:white;
+    pointer-events:none;
+    z-index:99;
+    animation:trail .8s linear forwards;
+    box-shadow:
+        0 0 12px #fff,
+        0 0 22px #ff4fa3;
+}
+
+@keyframes trail{
+    to{
+        transform:translateY(-20px) scale(0);
+        opacity:0;
+    }
+}
+
+/* ===========================
+   PARALLAX
+=========================== */
+
+.parallax{
+    transition:transform .2s linear;
+    will-change:transform;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="app">
+
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="fxCanvas"></canvas>
+
+    <div class="glow-layer"></div>
+
+    <!-- FLOWERS -->
+    <div class="corner-flower flower1 parallax">
+        <svg viewBox="0 0 200 200">
+            <g transform="translate(100 100)">
+                <g fill="#ff87c9">
+                    <ellipse rx="24" ry="60" transform="rotate(0)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(45)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(90)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(135)"/>
+                </g>
+                <circle r="24" fill="#ffd86a"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="corner-flower flower2 parallax">
+        <svg viewBox="0 0 200 200">
+            <g transform="translate(100 100)">
+                <g fill="#ff6db3">
+                    <ellipse rx="24" ry="60" transform="rotate(0)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(45)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(90)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(135)"/>
+                </g>
+                <circle r="24" fill="#ffd86a"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="corner-flower flower3 parallax">
+        <svg viewBox="0 0 200 200">
+            <g transform="translate(100 100)">
+                <g fill="#ff7fc1">
+                    <ellipse rx="24" ry="60" transform="rotate(0)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(45)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(90)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(135)"/>
+                </g>
+                <circle r="24" fill="#ffd86a"/>
+            </g>
+        </svg>
+    </div>
+
+    <div class="corner-flower flower4 parallax">
+        <svg viewBox="0 0 200 200">
+            <g transform="translate(100 100)">
+                <g fill="#ff72bd">
+                    <ellipse rx="24" ry="60" transform="rotate(0)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(45)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(90)"/>
+                    <ellipse rx="24" ry="60" transform="rotate(135)"/>
+                </g>
+                <circle r="24" fill="#ffd86a"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- SCENE 1 -->
+    <section class="scene" id="scene1">
+
+        <div class="gift-wrapper parallax" id="giftWrap">
+
+            <div class="gift-shadow"></div>
+
+            <div class="gift-box" id="giftBox">
+
+                <div class="gift-lid">
+                    <div class="bow">
+                        <div class="loop left"></div>
+                        <div class="loop right"></div>
+                        <div class="knot"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="tap-text">
+            Tap to Open Your Surprise
+        </div>
+
+        <div id="birthdayText">
+
+            <div class="main-title">
+                HAPPY BIRTHDAY TO THE MOST PRECIOUS PERSON IN MY LIFE
+                <br>
+                Dr. IBHA RAJPUT
+            </div>
+
+            <div class="name">
+                Dr. Tabassum Ejaz
+            </div>
+
+            <button class="message-btn" id="messageBtn">
+                Message
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SCENE 2 -->
+    <section class="scene hidden" id="scene2">
+
+        <div class="heart-wrap parallax">
+
+            <div class="heart"></div>
+
+            <div class="message" id="messageText">
+                You are the most special person in my life,<br>
+                I hope this new year bring you alot of achievements and success,<br>
+                May your heart be filled with evergreen joy and peace.<br>
+                I love you so much.<br><br>
+
+                Regards,<br>
+                Hasnain
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+/* =========================================================
+   ULTRA PREMIUM PARTICLE ENGINE
+========================================================= */
+
+const bgCanvas = document.getElementById("bgCanvas");
+const fxCanvas = document.getElementById("fxCanvas");
+
+const bg = bgCanvas.getContext("2d");
+const fx = fxCanvas.getContext("2d");
+
+let w,h,dpr;
+const particles = [];
+const fireworks = [];
+const petals = [];
+const touchParticles = [];
+
+function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    w = innerWidth;
+    h = innerHeight;
+
+    [bgCanvas,fxCanvas].forEach(c=>{
+        c.width = w * dpr;
+        c.height = h * dpr;
+        c.style.width = w+"px";
+        c.style.height = h+"px";
+    });
+
+    bg.setTransform(dpr,0,0,dpr,0,0);
+    fx.setTransform(dpr,0,0,dpr,0,0);
+}
+resize();
+addEventListener("resize",resize);
+
+/* =========================================================
+   BACKGROUND FLOATING PARTICLES
+========================================================= */
+
+class Particle{
+    constructor(x,y,color,size,vx,vy,life){
+        this.x=x;
+        this.y=y;
+        this.color=color;
+        this.size=size;
+        this.vx=vx;
+        this.vy=vy;
+        this.life=life;
+        this.maxLife=life;
+    }
+
+    update(){
+        this.x+=this.vx;
+        this.y+=this.vy;
+        this.vy+=0.01;
+        this.life--;
+    }
+
+    draw(ctx){
+        ctx.globalAlpha=this.life/this.maxLife;
+
+        ctx.beginPath();
+        ctx.fillStyle=this.color;
+        ctx.shadowBlur=20;
+        ctx.shadowColor=this.color;
+        ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+        ctx.fill();
+    }
+}
+
+for(let i=0;i<140;i++){
+    particles.push({
+        x:Math.random()*w,
+        y:Math.random()*h,
+        r:Math.random()*3+1,
+        vx:(Math.random()-.5)*0.2,
+        vy:Math.random()*0.4+0.1,
+        a:Math.random()*0.5+.2
+    });
+}
+
+/* =========================================================
+   FIREWORKS
+========================================================= */
+
+function explode(x,y){
+    const colors = [
+        "#ff5fa2",
+        "#ff0059",
+        "#45a2ff",
+        "#ffd86a",
+        "#ffffff",
+        "#b96dff"
+    ];
+
+    for(let i=0;i<220;i++){
+        fireworks.push(
+            new Particle(
+                x,
+                y,
+                colors[Math.floor(Math.random()*colors.length)],
+                Math.random()*3+1,
+                (Math.random()-.5)*12,
+                (Math.random()-.5)*12,
+                90+Math.random()*50
+            )
+        );
+    }
+}
+
+/* =========================================================
+   FLOWER BURST
+========================================================= */
+
+function drawFlower(ctx,x,y,size,rot,color){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.rotate(rot);
+
+    for(let i=0;i<8;i++){
+        ctx.rotate(Math.PI/4);
+
+        ctx.beginPath();
+        ctx.fillStyle=color;
+        ctx.ellipse(0,size*.7,size*.25,size*.7,0,0,Math.PI*2);
+        ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.fillStyle="#ffd86a";
+    ctx.arc(0,0,size*.2,0,Math.PI*2);
+    ctx.fill();
+
+    ctx.restore();
+}
+
+/* =========================================================
+   HEART DRAWING
+========================================================= */
+
+function drawHeart(ctx,x,y,size,color){
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(size,size);
+
+    ctx.beginPath();
+    ctx.moveTo(0,-1);
+
+    ctx.bezierCurveTo(2,-3,5,-1,0,3);
+    ctx.bezierCurveTo(-5,-1,-2,-3,0,-1);
+
+    ctx.fillStyle=color;
+    ctx.shadowBlur=25;
+    ctx.shadowColor=color;
+    ctx.fill();
+
+    ctx.restore();
+}
+
+/* =========================================================
+   ANIMATION LOOP
+========================================================= */
+
+let fireworksEnabled=false;
+
+function animate(){
+
+    requestAnimationFrame(animate);
+
+    bg.clearRect(0,0,w,h);
+    fx.clearRect(0,0,w,h);
+
+    /* dreamy particles */
+    particles.forEach(p=>{
+        p.y += p.vy;
+        p.x += p.vx;
+
+        if(p.y > h+10){
+            p.y=-10;
+            p.x=Math.random()*w;
+        }
+
+        bg.beginPath();
+        bg.fillStyle=`rgba(255,255,255,${p.a})`;
+        bg.shadowBlur=15;
+        bg.shadowColor="#ff87c9";
+        bg.arc(p.x,p.y,p.r,0,Math.PI*2);
+        bg.fill();
+    });
+
+    /* fireworks */
+    for(let i=fireworks.length-1;i>=0;i--){
+        const p=fireworks[i];
+
+        p.update();
+        p.draw(fx);
+
+        if(p.life<=0){
+            fireworks.splice(i,1);
+        }
+    }
+
+    /* procedural floating flowers */
+    const t = performance.now()*0.001;
+
+    for(let i=0;i<10;i++){
+        const x = ((i*190)+(t*20))%(w+200)-100;
+        const y = h-(i*90+t*40)% (h+200);
+
+        drawFlower(
+            fx,
+            x,
+            y,
+            14+Math.sin(t+i)*5,
+            t+i,
+            "rgba(255,120,190,.7)"
+        );
+    }
+
+    /* floating hearts */
+    for(let i=0;i<8;i++){
+        const x = ((i*250)+(t*25))%(w+250)-120;
+        const y = h-(i*110+t*55)% (h+250);
+
+        drawHeart(
+            fx,
+            x,
+            y,
+            3+Math.sin(t+i),
+            "rgba(255,80,140,.6)"
+        );
+    }
+
+    /* auto fireworks */
+    if(fireworksEnabled && Math.random()<0.08){
+        explode(
+            Math.random()*w,
+            Math.random()*h*.6
+        );
+    }
+}
+animate();
+
+/* =========================================================
+   GIFT INTERACTION
+========================================================= */
+
+const giftBox = document.getElementById("giftBox");
+const giftWrap = document.getElementById("giftWrap");
+const birthdayText = document.getElementById("birthdayText");
+
+let opened=false;
+
+giftBox.addEventListener("click",()=>{
+
+    if(opened) return;
+    opened=true;
+
+    giftWrap.classList.add("opened");
+    document.body.classList.add("shake");
+
+    setTimeout(()=>{
+        document.body.classList.remove("shake");
+    },700);
+
+    /* massive explosion */
+    for(let i=0;i<8;i++){
+        setTimeout(()=>{
+            explode(
+                w/2 + (Math.random()-.5)*180,
+                h/2 + (Math.random()-.5)*180
+            );
+        },i*120);
+    }
+
+    /* bloom flash */
+    flash();
+
+    fireworksEnabled=true;
+
+    setTimeout(()=>{
+        birthdayText.classList.add("show");
+    },1300);
+
+});
+
+/* =========================================================
+   FLASH EFFECT
+========================================================= */
+
+function flash(){
+
+    const flash = document.createElement("div");
+
+    flash.style.position="absolute";
+    flash.style.inset="0";
+    flash.style.background="white";
+    flash.style.opacity=".85";
+    flash.style.zIndex="999";
+    flash.style.pointerEvents="none";
+    flash.style.transition="1s ease";
+
+    document.body.appendChild(flash);
+
+    requestAnimationFrame(()=>{
+        flash.style.opacity="0";
+    });
+
+    setTimeout(()=>{
+        flash.remove();
+    },1200);
+}
+
+/* =========================================================
+   MESSAGE PAGE
+========================================================= */
+
+const messageBtn = document.getElementById("messageBtn");
+const scene1 = document.getElementById("scene1");
+const scene2 = document.getElementById("scene2");
+const messageText = document.getElementById("messageText");
+
+messageBtn.addEventListener("click",()=>{
+
+    scene1.classList.add("hidden");
+
+    setTimeout(()=>{
+        scene2.classList.remove("hidden");
+
+        setTimeout(()=>{
+            messageText.classList.add("show");
+        },600);
+
+    },1000);
+});
+
+/* =========================================================
+   TOUCH TRAIL
+========================================================= */
+
+function trail(x,y){
+
+    const d = document.createElement("div");
+    d.className="touch-point";
+    d.style.left=x+"px";
+    d.style.top=y+"px";
+
+    document.body.appendChild(d);
+
+    setTimeout(()=>d.remove(),800);
+}
+
+window.addEventListener("touchmove",e=>{
+
+    const t=e.touches[0];
+
+    trail(t.clientX,t.clientY);
+
+},{passive:true});
+
+/* =========================================================
+   PARALLAX MOTION
+========================================================= */
+
+const parallax = document.querySelectorAll(".parallax");
+
+function moveParallax(x,y){
+
+    const dx=(x/w-.5)*20;
+    const dy=(y/h-.5)*20;
+
+    parallax.forEach((el,i)=>{
+
+        const depth=(i+1)*0.5;
+
+        el.style.transform=
+            `translate(${dx*depth}px,${dy*depth}px)`;
+    });
+}
+
+window.addEventListener("mousemove",e=>{
+    moveParallax(e.clientX,e.clientY);
+});
+
+window.addEventListener("touchmove",e=>{
+    const t=e.touches[0];
+    moveParallax(t.clientX,t.clientY);
+},{passive:true});
+
+/* =========================================================
+   DEVICE MOTION PARALLAX
+========================================================= */
+
+if(window.DeviceOrientationEvent){
+
+    window.addEventListener("deviceorientation",(e)=>{
+
+        const x=(e.gamma||0)+45;
+        const y=(e.beta||0)+45;
+
+        moveParallax(
+            (x/90)*w,
+            (y/90)*h
+        );
+
+    });
+}
+
+/* =========================================================
+   CINEMATIC AUTO SPARKS
+========================================================= */
+
+setInterval(()=>{
+
+    if(!fireworksEnabled) return;
+
+    for(let i=0;i<3;i++){
+
+        fireworks.push(
+            new Particle(
+                Math.random()*w,
+                Math.random()*h,
+                "rgba(255,255,255,.9)",
+                Math.random()*2+1,
+                (Math.random()-.5)*2,
+                -Math.random()*2,
+                60
+            )
+        );
+    }
+
+},80);
+
+</script>
+
+</body>
+</html>
